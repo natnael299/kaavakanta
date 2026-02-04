@@ -14,18 +14,22 @@
   <Header>
     <h3>Kaavakanta</h3>
     <nav>
+      <!-- button got toggling the nav bar for mobile -->
       <button class="mobile" onclick="showOptions()">
         <i class="fas fa-bars"></i>
       </button>
-      <input class="desktop" type="submit" name="suggestion" value="Kaavaehdotukset">
-      <input class="desktop" type="submit" name="reg" value="Rekisteröidy">
-      <input class="desktop" type="submit" name="login" value="Kirjaudu">
+      <!-- nav bars for mobile -->
+      <input class="desktop pln" type="submit" name="suggestion" value="Kaavaehdotukset">
+      <input class="desktop reg" type="submit" name="reg" value="Rekisteröidy">
+      <input class="desktop login" type="submit" name="login" value="Kirjaudu">
     </nav>
-    <form class="nav_bar mobile" action="#" method="post">
-      <input type="submit" name="suggestion" value="Kaavaehdotukset">
-      <input type="submit" name="reg" value="Rekisteröidy">
-      <input type="submit" name="login" value="Kirjaudu">
-    </form>
+
+    <!-- nav bar container for mobile -->
+    <nav class="nav_bar mobile">
+      <input class="pln" type="submit" value="Kaavaehdotukset">
+      <input class="reg" type="submit" name="reg" value="Rekisteröidy">
+      <input type="submit" class="login" name="login" value="Kirjaudu">
+    </nav>
   </Header>
   <Section>
     <div class="upper">
@@ -42,7 +46,8 @@
           Osa kaavaehdotuksista on avoinna kommentointia varten. Kommenttien jättäminen edellyttää kirjautumista palveluun.
         </p>
 
-        <input class="mobile" type="submit" value="Tutustuu kaavaendotuksin">
+        <!-- login link for mobile -->
+        <input class="mobile pln" type="submit" value="Tutustuu kaavaendotuksin">
       </div>
     </div>
     <div class="lower">
@@ -66,9 +71,11 @@
 
       </div>
       <nav>
-        <input class="desktop" type="submit" value="Tutustuu kaavaendotuksin">
-        <input type="submit" value="Rekisteröidy ja kommentoi kaavaehdotuksia">
-        <input type="submit" value="Kirjaudu sisään">
+        <!-- links -->
+        <input class="desktop pln" type="submit" value="Tutustuu kaavaendotuksin">
+        <input class="reg" type="submit" value="Rekisteröidy ja kommentoi kaavaehdotuksia">
+        <!-- login link for desktop -->
+        <input class="login" type="submit" value="Kirjaudu sisään">
       </nav>
     </div>
   </Section>
@@ -78,10 +85,35 @@
   </Footer>
   <script>
     const nav_bar = document.querySelector(".nav_bar");
+    const loginBtns = document.querySelectorAll(".login");
+    const regBtns = document.querySelectorAll(".reg");
+    const plnBtns = document.querySelectorAll(".pln");
 
+    //toggles visiblity of nav bar for mobile
     function showOptions() {
       nav_bar.classList.toggle("visible");
     }
+
+    //redirects to login page for all login buttons
+    loginBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.location.href = "./auth/login.php";
+      })
+    })
+
+    //redirects to registration page for all register buttons
+    regBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.location.href = "./auth/reg.php";
+      })
+    })
+
+    //redirects to plans.php page
+    plnBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.location.href = "./plan.php";
+      })
+    })
   </script>
 </body>
 
