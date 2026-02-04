@@ -1,0 +1,23 @@
+ @import url(https://fonts.googleapis.com/css?family=Raleway:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+ @import url(https://fonts.googleapis.com/css?family=Roboto:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+ * {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+ }
+
+ body {
+   display: flex;
+   flex-direction: column;
+   height: 100vh;
+   font-family: "Roboto";
+   background-color: #F6f9f8;
+ }
+
+ h1,
+ h2,
+ h3 {
+   font-family: "Raleway";
+ }
