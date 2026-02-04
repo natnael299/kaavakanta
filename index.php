@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <style>
   @import url(https://fonts.googleapis.com/css?family=Raleway:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
@@ -22,6 +23,7 @@
     flex-direction: column;
     height: 100vh;
     font-family: "Roboto";
+    background-color: #F6f9f8;
   }
 
 
@@ -41,23 +43,47 @@
     justify-content: space-between;
     padding: 13px 10px;
     align-items: center;
-    background-color: black;
+    background-color: #2b2d42;
     color: white;
+    perspective: 800px;
+    position: relative;
+  }
+
+  .nav_bar {
+    display: none;
+  }
+
+  .nav_bar.visible {
+    position: absolute;
+    background-color: #A80521;
+    color: white;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    bottom: -85px;
+    gap: 10px;
   }
 
   Header input {
     padding: 3px 5px;
+    background-color: #A80521;
+    border: none;
+    color: white;
+  }
+
+  Header input:hover {
+    transform: translateZ(20px);
   }
 
   Section {
     display: flex;
     flex-direction: column;
-    margin-top: 70px;
-    gap: 50px;
+    margin-top: 40px;
+    gap: 80px;
     padding-bottom: 100px;
     overflow-y: auto;
   }
-
 
   Section .lower {
     display: flex;
@@ -77,6 +103,12 @@
   Section .upper img {
     max-width: 100%;
     height: auto;
+    border: 2px solid #2b2d42;
+    border-radius: 10px;
+  }
+
+  Section .upper img:hover {
+    transform: translateX(-5px);
   }
 
   .upper .detail,
@@ -104,7 +136,58 @@
   .lower nav input {
     padding: 6px 8px;
     width: 200px;
+    background-color: #A80521;
+    border: none;
+    color: white;
     white-space: normal;
+  }
+
+  Footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #2b2d42;
+    color: white;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+  }
+
+  Footer a {
+    color: white;
+  }
+
+
+  @media (max-width: 700px) {
+
+    Section .upper,
+    Section .lower {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      padding: 0 20px;
+    }
+
+    Section .upper input {
+      padding: 6px 8px;
+      width: 200px;
+      background-color: #A80521;
+      border: none;
+      color: white;
+      white-space: normal;
+    }
+
+    .desktop {
+      display: none;
+    }
+  }
+
+  @media (min-width: 701px) {
+    .mobile {
+      display: none;
+    }
   }
 </style>
 
@@ -112,14 +195,22 @@
   <Header>
     <h3>Kaavakanta</h3>
     <nav>
+      <button class="mobile" onclick="showOptions()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <input class="desktop" type="submit" name="suggestion" value="Kaavaehdotukset">
+      <input class="desktop" type="submit" name="reg" value="Rekisteröidy">
+      <input class="desktop" type="submit" name="login" value="Kirjaudu">
+    </nav>
+    <form class="nav_bar mobile" action="#" method="post">
       <input type="submit" name="suggestion" value="Kaavaehdotukset">
       <input type="submit" name="reg" value="Rekisteröidy">
       <input type="submit" name="login" value="Kirjaudu">
-    </nav>
+    </form>
   </Header>
   <Section>
     <div class="upper">
-      <img src="./Semifinaali/Assets/images/frontpage_hero.png" alt="">
+      <img class="desktop" src="./Semifinaali/Assets/images/frontpage_hero.png" alt="">
       <div class="detail">
         <h2>Tervetuloa Kaavakantaan</h2>
         <p>
@@ -131,7 +222,8 @@
         <p>
           Osa kaavaehdotuksista on avoinna kommentointia varten. Kommenttien jättäminen edellyttää kirjautumista palveluun.
         </p>
-        <p></p>
+
+        <input class="mobile" type="submit" value="Tutustuu kaavaendotuksin">
       </div>
     </div>
     <div class="lower">
@@ -155,13 +247,23 @@
 
       </div>
       <nav>
-        <input type="submit" value="Tutustuu kaavaendotuksin">
+        <input class="desktop" type="submit" value="Tutustuu kaavaendotuksin">
         <input type="submit" value="Rekisteröidy ja kommentoi kaavaehdotuksia">
         <input type="submit" value="Kirjaudu sisään">
       </nav>
     </div>
   </Section>
-  <Footer></Footer>
+  <Footer>
+    <p>Tekijä: <strong>Natnael Beyene</strong></p>
+    <a href="https://github.com/natnael299">Github link</a>
+  </Footer>
+  <script>
+    const nav_bar = document.querySelector(".nav_bar");
+
+    function showOptions() {
+      nav_bar.classList.toggle("visible");
+    }
+  </script>
 </body>
 
 </html>
