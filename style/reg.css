@@ -1,0 +1,122 @@
+  Header {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 10px;
+    align-items: center;
+    background-color: #2b2d42;
+    color: white;
+    perspective: 800px;
+    position: relative;
+  }
+
+  .nav_bar {
+    display: none;
+  }
+
+  .nav_bar.visible {
+    position: absolute;
+    background-color: #A80521;
+    color: white;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    bottom: -85px;
+    gap: 10px;
+  }
+
+  Header input {
+    padding: 3px 5px;
+    background-color: #A80521;
+    border: none;
+    color: white;
+  }
+
+  Header input:hover {
+    transform: translateZ(20px);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    margin: 40px auto 20px auto;
+    overflow-y: auto;
+    border: 1px solid black;
+    border-top: 4px solid red;
+    border-radius: 15px;
+    padding: 20px 20px 10px 20px;
+    gap: 15px;
+  }
+
+  .links {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px;
+  }
+
+  form input[type="text"],
+  form input[type="password"] {
+    border: 1px solid black;
+    width: 300px;
+    padding-left: 10px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  form input[type="submit"] {
+    padding: 8px 40px;
+    border-radius: 10px;
+    background-color: #252525;
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  Footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #2b2d42;
+    color: white;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+  }
+
+  Footer a {
+    color: white;
+  }
+
+  @media (max-width: 700px) {
+
+    Section .upper,
+    Section .lower {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      padding: 0 20px;
+    }
+
+    Section .upper input {
+      padding: 6px 8px;
+      width: 200px;
+      background-color: #A80521;
+      border: none;
+      color: white;
+      white-space: normal;
+    }
+
+    .desktop {
+      display: none;
+    }
+  }
+
+  @media (min-width: 701px) {
+    .mobile {
+      display: none;
+    }
+  }
