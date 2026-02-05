@@ -1,5 +1,29 @@
 <?php
 require_once("./config.php");
+require_once("./table_info.php");
+$suggestions = [];
+$currentP = $_GET["page"] ?? 1;
+$offset_v = ($currentP - 1) * $row_per_page;
+$stmt = $conn->prepare("SELECT * FROM plans LIMIT ? OFFSET ?"); //fetch plans form db 
+$stmt->bind_param("ii", $row_per_page,  $offset_v);
+$stmt->execute();
+$result = $stmt->get_result();
+while ($r = $result->fetch_assoc()) {
+  $suggestions[] = $r; // store the plans in a db
+}
+
+//fetchs the staus of plans from by id
+function fetch_status($conn, $id)
+{
+  $stmt = $conn->prepare("SELECT name FROM status WHERE id=?");
+  $stmt->bind_param("i", $id);
+  $stmt->execute();
+  $result = $stmt->get_result();
+  $name = $result->fetch_assoc();
+  echo ($name['name']);
+}
+//echo (fetch_status($conn, 1));
+
 
 ?>
 
@@ -58,8 +82,34 @@ require_once("./config.php");
       align-items: center;
       margin: 70px auto 20px auto;
       overflow-y: auto;
-      padding: 20px 20px 10px 20px;
+      padding: 20px 10px 10px 10px;
       gap: 15px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: none;
+      padding: none;
+    }
+
+    table td,
+    table th {
+      border: 1px solid black;
+      padding: 10px;
+    }
+
+    .links {
+      display: flex;
+      align-self: center;
+      gap: 5px;
+    }
+
+    .links a {
+      text-decoration: none;
+      border: 1px solid black;
+      padding: 7px 11px;
+      background-color: #2b2d42;
+      color: #fff;
     }
 
     Footer {
@@ -78,6 +128,21 @@ require_once("./config.php");
     }
 
     @media (max-width: 700px) {
+
+      Section {
+        overflow-x: hidden;
+      }
+
+      table {
+        margin: 0 10px;
+        font-size: 0.87rem;
+      }
+
+      table td,
+      table th {
+        padding: 2px 5px;
+      }
+
       .desktop {
         display: none;
       }
@@ -112,7 +177,74 @@ require_once("./config.php");
       <input type="submit" class="login" name="login" value="Kirjaudu">
     </nav>
   </Header>
-  <Section></Section>
+  <Section>
+
+    <h2>Kaavaehdotukset</h2>
+
+    <!-- table for desktop-->
+    <table class="desktop">
+      <thead>
+        <tr>
+          <th>Thumbnail</th>
+          <th>Nimi</th>
+          <th>Kuvaus/sijainti</th>
+          <th>Kaavaprosessin tila</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($suggestions as $s): ?>
+          <tr>
+            <td><?= htmlspecialchars($s["picture_url"]) ?></td>
+            <td><?= htmlspecialchars($s["name"]) ?></td>
+            <td><?= htmlspecialchars($s["location"]) ?></td>
+            <td><?php echo fetch_status($conn, $s["status_id"]) ?></td>
+            <td>
+              <form action="#" method="post">
+                <button type="submit" value="<?= htmlspecialchars($s["id"]) ?>">
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+
+    <!-- table for mobile-->
+    <table class="mobile">
+      <thead>
+        <tr>
+          <th>Nimi</th>
+          <th>Kuvaus/sijainti</th>
+          <th>Kaavaprosessin tila</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($suggestions as $s): ?>
+          <tr>
+            <td><?= htmlspecialchars($s["name"]) ?></td>
+            <td><?= htmlspecialchars($s["location"]) ?></td>
+            <td><?php echo fetch_status($conn, $s["status_id"]) ?></td>
+            <td>
+              <form action="#" method="post">
+                <button type="submit" value="<?= htmlspecialchars($s["id"]) ?>">
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+    <div class="links">
+      <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+        <a href="plans.php?page=<?= htmlspecialchars($i);  ?>">
+          <?= htmlspecialchars($i);  ?>
+        </a>
+      <?php endfor; ?>
+
+    </div>
+  </Section>
   <Footer>
     <p>Tekijä: <strong>Natnael Beyene</strong></p>
     <a href="https://github.com/natnael299">Github link</a>
