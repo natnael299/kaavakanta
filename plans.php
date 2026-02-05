@@ -22,8 +22,6 @@ function fetch_status($conn, $id)
   $name = $result->fetch_assoc();
   echo ($name['name']);
 }
-//echo (fetch_status($conn, 1));
-
 
 ?>
 
@@ -37,123 +35,7 @@ function fetch_status($conn, $id)
   <title>Document</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="./style/general.css">
-  <style>
-    Header {
-      display: flex;
-      justify-content: space-between;
-      padding: 13px 10px;
-      align-items: center;
-      background-color: #2b2d42;
-      color: white;
-      perspective: 800px;
-      position: relative;
-    }
-
-    .nav_bar {
-      display: none;
-    }
-
-    .nav_bar.visible {
-      position: absolute;
-      background-color: #A80521;
-      color: white;
-      width: 100%;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      bottom: -85px;
-      gap: 10px;
-    }
-
-    Header input {
-      padding: 3px 5px;
-      background-color: #A80521;
-      border: none;
-      color: white;
-    }
-
-    Header input:hover {
-      transform: translateZ(20px);
-    }
-
-    Section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 70px auto 20px auto;
-      overflow-y: auto;
-      padding: 20px 10px 10px 10px;
-      gap: 15px;
-    }
-
-    table {
-      border-collapse: collapse;
-      margin: none;
-      padding: none;
-    }
-
-    table td,
-    table th {
-      border: 1px solid black;
-      padding: 10px;
-    }
-
-    .links {
-      display: flex;
-      align-self: center;
-      gap: 5px;
-    }
-
-    .links a {
-      text-decoration: none;
-      border: 1px solid black;
-      padding: 7px 11px;
-      background-color: #2b2d42;
-      color: #fff;
-    }
-
-    Footer {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px;
-      background-color: #2b2d42;
-      color: white;
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-    }
-
-    Footer a {
-      color: white;
-    }
-
-    @media (max-width: 700px) {
-
-      Section {
-        overflow-x: hidden;
-      }
-
-      table {
-        margin: 0 10px;
-        font-size: 0.87rem;
-      }
-
-      table td,
-      table th {
-        padding: 2px 5px;
-      }
-
-      .desktop {
-        display: none;
-      }
-    }
-
-    @media (min-width: 701px) {
-      .mobile {
-        display: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./style/plans.css">
 </head>
 
 <body>
