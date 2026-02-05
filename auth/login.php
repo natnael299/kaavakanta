@@ -68,7 +68,7 @@
     //redirects to plans landing page
     mainpBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        window.location.href = "./plans.php";
+        window.location.href = "../index.php";
       })
     })
 

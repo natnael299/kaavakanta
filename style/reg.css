@@ -90,26 +90,6 @@
   }
 
   @media (max-width: 700px) {
-
-    Section .upper,
-    Section .lower {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 25px;
-      padding: 0 20px;
-    }
-
-    Section .upper input {
-      padding: 6px 8px;
-      width: 200px;
-      background-color: #A80521;
-      border: none;
-      color: white;
-      white-space: normal;
-    }
-
     .desktop {
       display: none;
     }
