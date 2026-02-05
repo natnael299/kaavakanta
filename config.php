@@ -3,8 +3,8 @@ session_start();
 if ($_SERVER["HTTP_HOST"] == "localhost") {
   $dbserver = "localhost";
   $dbusername = "root";
-  $dbpassword = "localhost";
-  $dbname = "localhost";
+  $dbpassword = "";
+  $dbname = "kantakaava";
 } else {
   $dbserver = "taikukkula.fi";
   $dbusername = "25p_1735";
