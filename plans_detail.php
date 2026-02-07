@@ -7,16 +7,17 @@ $stmt->bind_param("i", $id);
 $stmt->execute();
 $result = $stmt->get_result();
 $plan = $result->fetch_assoc();
+$commentSent = "";
 
 //fetchs the status of plans from by id
 function fetch_status($conn, $id)
 {
-  $stmt = $conn->prepare("SELECT name FROM status WHERE id=?");
+  $stmt = $conn->prepare("SELECT name, id FROM status WHERE id=?");
   $stmt->bind_param("i", $id);
   $stmt->execute();
   $result = $stmt->get_result();
-  $name = $result->fetch_assoc();
-  echo ($name['name']);
+  $row = $result->fetch_assoc();
+  return $row['name'];
 }
 
 //register is the user wants to comment
@@ -29,6 +30,22 @@ if (isset($_POST["reg"])) {
 if (isset($_POST["login"])) {
   header("Location: ./auth/login.php?id=" . $id);
   exit();
+}
+
+if (isset($_POST["send"])) {
+  $comment = isset($_POST["message"]) ? $_POST["message"] : "";
+  if (!empty($comment)) {
+    $stmt = $conn->prepare("INSERT INTO status_history (kaavaehdotus_id, status_id, change_description) VALUES(?, ?, ?)");
+    $status_id = $plan["status_id"];
+    $stmt->bind_param("iis", $id, $status_id, $comment);
+    if ($stmt->execute()) {
+      $commentSent = "Viestisi on lähetety!!";
+    } else {
+      $commentSent = "Joku virhee on tapahtunut kokeilee uudestaan!!";
+    };
+  } else {
+    $commentSent = "Et ole kirjoitanut mitään!!";
+  }
 }
 ?>
 
@@ -87,7 +104,7 @@ if (isset($_POST["login"])) {
           </p>
           <p>
             <strong>Kaavaprosessin nykyinen vaihe:</strong>
-            <?= fetch_status($conn, $plan["id"]) ?>
+            <?= fetch_status($conn, $plan["status_id"]) ?>
           </p>
           <p><strong>Kaavaprosessin tilahistoria:</strong></p>
           <p> <strong>Aloitus</strong>(<?= htmlspecialchars($plan["created"]) ?>)</p>
@@ -101,6 +118,9 @@ if (isset($_POST["login"])) {
                 <p>Koomentoi tätä kaavaehdotusta</p>
                 <textarea name="message"></textarea>
                 <input type="submit" name="send" value="Lähetä">
+                <?php if (!empty($commentSent)) : ?>
+                  <p><?= htmlspecialchars($commentSent) ?></p>
+                <?php endif; ?>
               </form>
             <?php else: ?>
               <form class="verify" method="post" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>">
