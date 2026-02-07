@@ -1,5 +1,38 @@
 <?php
 require_once("../config.php");
+$error = "";
+
+$detail_page_id = (int) $_GET["id"] ?? "";
+try {
+  if (isset($_POST["submit"])) {
+    $username = isset($_POST["username"]) ? $_POST["username"] : "";
+    $email = isset($_POST["email"]) ? $_POST["email"] : "";
+    $address = isset($_POST["address"]) ? $_POST["address"] : "";
+    $num = isset($_POST["num"]) ? $_POST["num"] : "";
+    $password = isset($_POST["password"]) ? $_POST["password"] : "";
+    $password2 = isset($_POST["password2"]) ? $_POST["password2"] : "";
+    if (!empty($username) && !empty($email) && !empty($address) && !empty($num) && !empty($password) && !empty($password2)) {
+      if ($password !== $password2) {
+        throw new Exception("Salasanat eivät täsmää");
+      }
+      $hashed_p = password_hash($password, PASSWORD_DEFAULT);
+      $stmt = $conn->prepare("INSERT INTO users (username, email, password, phone_number, address) VALUES(?, ?, ?, ?, ?)");
+      $stmt->bind_param("sssss", $username, $email, $hashed_p, $num, $address);
+      if ($stmt->execute()) {
+        $_SESSION["user_id"] = $stmt->insert_id;
+        if (!empty($detail_page_id)) {
+          header("Location: ../plans_detail.php?id=" . $detail_page_id);
+        } else {
+          header("Location: ../plans.php");
+        }
+      };
+    } else {
+      $error = "Täytätäthän lomake kokonaan";
+    }
+  }
+} catch (mysqli_sql_exception $e) {
+  $error = "joku virhe on tapahtunut";
+}
 ?>
 
 <!DOCTYPE html>

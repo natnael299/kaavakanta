@@ -12,7 +12,7 @@ while ($r = $result->fetch_assoc()) {
   $suggestions[] = $r; // store the plans in a db
 }
 
-//fetchs the staus of plans from by id
+//fetchs the status of plans from by id
 function fetch_status($conn, $id)
 {
   $stmt = $conn->prepare("SELECT name FROM status WHERE id=?");
@@ -23,9 +23,11 @@ function fetch_status($conn, $id)
   echo ($name['name']);
 }
 
+if (isset($_POST["submit"])) {
+  $id = $_POST["submit"];
+  header("Location: plans_detail.php?id=" . $id);
+}
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -82,7 +84,7 @@ function fetch_status($conn, $id)
             <td><?php echo fetch_status($conn, $s["status_id"]) ?></td>
             <td>
               <form action="#" method="post">
-                <button type="submit" value="<?= htmlspecialchars($s["id"]) ?>">
+                <button type="submit" name="submit" value="<?= htmlspecialchars($s["id"]) ?>">
                   <i class="fas fa-arrow-right"></i>
                 </button>
               </form>
@@ -108,8 +110,8 @@ function fetch_status($conn, $id)
             <td><?= htmlspecialchars($s["location"]) ?></td>
             <td><?php echo fetch_status($conn, $s["status_id"]) ?></td>
             <td>
-              <form action="#" method="post">
-                <button type="submit" value="<?= htmlspecialchars($s["id"]) ?>">
+              <form action="#" name="submit" method="post">
+                <button type="submit" name="submit" value="<?= htmlspecialchars($s["id"]) ?>">
                   <i class="fas fa-arrow-right"></i>
                 </button>
               </form>
@@ -118,6 +120,8 @@ function fetch_status($conn, $id)
         <?php endforeach; ?>
       </tbody>
     </table>
+
+    <!-- pages for table contents -->
     <div class="links">
       <?php for ($i = 1; $i <= $total_pages; $i++): ?>
         <a href="plans.php?page=<?= htmlspecialchars($i);  ?>">

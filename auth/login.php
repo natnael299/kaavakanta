@@ -1,5 +1,39 @@
 <?php
 require_once("../config.php");
+$error = "";
+
+$detail_page_id = (int) $_GET["id"] ?? "";
+try {
+  if (isset($_POST["submit"])) {
+    $email = isset($_POST["email"]) ? $_POST["email"] : "";
+    $password = isset($_POST["password"]) ? $_POST["password"] : "";
+
+    if (!empty($email) && !empty($password)) {
+      $stmt = $conn->prepare("SELECT * FROM users WHERE email=?");
+      $stmt->bind_param("s", $email);
+      $stmt->execute();
+      $result = $stmt->get_result();
+      if ($result->num_rows > 0) {
+        while ($r = $result->fetch_assoc()) {
+          if (password_verify($password, $r["password"])) {
+            $_SESSION["user_id"] = $r["id"];
+            if (!empty($detail_page_id)) {
+              header("Location: ../plans_detail.php?id=" . $detail_page_id);
+            } else {
+              header("Location: ../plans.php");
+            }
+          } else {
+            $error = "Virheellinen salasana!!";
+          }
+        }
+      } else {
+        $error = "Käyttäjä ei löydy";
+      }
+    }
+  };
+} catch (mysqli_sql_exception  $e) {
+  $error = "joku virhe on tapahtunut";
+}
 ?>
 
 <!DOCTYPE html>
@@ -23,9 +57,9 @@ require_once("../config.php");
         <i class="fas fa-bars"></i>
       </button>
       <!-- nav bars for mobile -->
-      <input class="desktop main" type="submit" name="reg" value="Etusivu">
+      <input class="desktop main" type="submit" name="main" value="Etusivu">
       <input class="desktop pln" type="submit" name="suggestion" value="Kaavaehdotukset">
-      <input class="desktop reg" type="submit" name="login" value="Registeröidä">
+      <input class="desktop reg" type="submit" name="reg" value="Registeröidä">
     </nav>
 
     <!-- nav bar container for mobile -->
@@ -35,6 +69,8 @@ require_once("../config.php");
       <input type="submit" class="reg" name="reg" value="Registeröidä">
     </nav>
   </Header>
+
+  <!-- login form -->
   <form class="body" method="post" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>">
     <div class="links">
       <a href="reg.php">Register</a>
