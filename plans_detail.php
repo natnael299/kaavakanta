@@ -96,19 +96,22 @@ if (isset($_POST["send"])) {
             <strong>Sijainti:</strong>
             <?= htmlspecialchars($plan["location"]) ?>
           </p>
-          <p class="description">
+
+          <div class="description">
             <strong>Kaavaehdotuksen kuvaus:</strong>
-          <p class="des">
-            <?= htmlspecialchars($plan["long_description"]) ?>
-          </p>
-          </p>
+            <p class="des">
+              <?= htmlspecialchars($plan["long_description"]) ?>
+            </p>
+          </div>
           <p>
             <strong>Kaavaprosessin nykyinen vaihe:</strong>
             <?= fetch_status($conn, $plan["status_id"]) ?>
           </p>
-          <p><strong>Kaavaprosessin tilahistoria:</strong></p>
-          <p> <strong>Aloitus</strong>(<?= htmlspecialchars($plan["created"]) ?>)</p>
-          <p> <strong>Valmistelu</strong>(<?= htmlspecialchars($plan["updated"]) ?>)</p>
+          <div>
+            <strong>Kaavaprosessin tilahistoria:</strong>
+            <p> <strong>Aloitus</strong>(<?= htmlspecialchars($plan["created"]) ?>)</p>
+            <p> <strong>Valmistelu</strong>(<?= htmlspecialchars($plan["updated"]) ?>)</p>
+          </div>
 
         </div>
         <div class="comment">
