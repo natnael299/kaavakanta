@@ -135,6 +135,22 @@ if (isset($_POST["login"])) {
       width: 200px;
     }
 
+    .comment {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .comment textarea {
+      width: 250px;
+      height: 200px;
+    }
+
+    .comment input {
+      padding: 5px 15px;
+    }
+
     Footer {
       display: flex;
       justify-content: space-between;
@@ -245,7 +261,7 @@ if (isset($_POST["login"])) {
         <div class="comment">
           <?php if ($id == 3 || $id == 5): ?>
             <?php if (isset($_SESSION["user_id"])) : ?>
-              <form action="#" method="post">
+              <form class="comment" action="#" method="post">
                 <p>Koomentoi tätä kaavaehdotusta</p>
                 <textarea name="message"></textarea>
                 <input type="submit" name="send" value="Lähetä">
@@ -254,7 +270,7 @@ if (isset($_POST["login"])) {
               <form class="verify" method="post" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>">
                 <p>Tätä kaavaa voi kommentoida kirjautuneet käyttäjät</p>
                 <p>Etkö ole vielä rekisteröitynyt?</p>
-                <input type="submit" name="reg" value="Tästä luomaan tunnus">
+                <input type="submit" name="reg" value="Tästä luodaan tunnus">
                 <p>Oletko jo rekisteröitynyt?</p>
                 <input type="submit" name="login" value="Tästä Kirjautumaan">
               </form>
