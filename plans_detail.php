@@ -1,5 +1,6 @@
 <?php
 require_once("./config.php");
+
 $id = (int) $_GET["id"] ?? "";
 $plan = [];
 $stmt = $conn->prepare("SELECT * FROM plans WHERE id=?");

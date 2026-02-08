@@ -1,3 +1,55 @@
+<?php
+require_once("./config.php"); //stores the conn and starts a session
+require_once("./table_info.php");
+
+//fetch all the plans
+$suggestions = [];
+$currentP = $_GET["page"] ?? 1;
+$offset_v = ($currentP - 1) * $row_per_page;
+$stmt = $conn->prepare("SELECT * FROM plans LIMIT ? OFFSET ?"); //fetch plans form db 
+$stmt->bind_param("ii", $row_per_page,  $offset_v);
+$stmt->execute();
+$result = $stmt->get_result();
+while ($r = $result->fetch_assoc()) {
+  $suggestions[] = $r; // store the plans in a db
+}
+
+//fetch all the staus types
+$status = [];
+$fetchstatus = $conn->prepare("SELECT * FROM status");
+$fetchstatus->execute();
+$status_r = $fetchstatus->get_result();
+while ($r = $status_r->fetch_assoc()) {
+  $status[] = $r; // store the plans in a db
+}
+
+//fetchs the status of plans from by id
+function fetch_status($conn, $id)
+{
+  $stmt = $conn->prepare("SELECT name, id FROM status WHERE id=?");
+  $stmt->bind_param("i", $id);
+  $stmt->execute();
+  $result = $stmt->get_result();
+  $row = $result->fetch_assoc();
+  return $row['name'];
+}
+
+//add new plan to database
+if (isset($_POST["name"])) {
+}
+
+//fetch comments based on id
+function fetch_comments($conn, $id)
+{
+  $stmt = $conn->prepare("SELECT * FROM status_history WHERE kaavaehdotus_id=?");
+  $stmt->bind_param("i", $id);
+  $stmt->execute();
+  $result = $stmt->get_result();
+  $count = $result->num_rows;
+  $row = $result->fetch_assoc();
+  return [$count, $row];
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,6 +57,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="./style/general.css">
   <style>
     Header {
@@ -27,6 +80,91 @@
       position: absolute;
       left: 9px;
     }
+
+    Section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 70px auto 20px auto;
+      overflow-y: auto;
+      padding: 20px 10px 10px 10px;
+      gap: 15px;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    table th,
+    table td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    #newPlan:popover-open {
+      display: flex;
+      flex-direction: column;
+      margin: auto;
+      padding: 20px;
+    }
+
+    #newPlan div {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    #newPlan div input {
+      height: 30px;
+      width: 250px;
+    }
+
+    #newPlan div select {
+      width: 200px;
+      height: 30px;
+    }
+
+    #newPlan button {
+      position: absolute;
+      right: 0.34rem;
+      top: 0.34rem;
+    }
+
+    #newPlan input[type="submit"] {
+      display: flex;
+      padding: 5px 19px;
+      margin: 20px auto;
+    }
+
+    .openPopup {
+      padding: 5px 10px;
+    }
+
+    #change_status {
+      width: 20px;
+      height: 20px;
+      background-color: #252525;
+      color: #fff;
+      border-radius: 50%;
+    }
+
+    Footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      background-color: #2b2d42;
+      color: white;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    Footer a {
+      color: white;
+    }
   </style>
 </head>
 
@@ -35,6 +173,132 @@
     <h3>Kaavakanta</h3>
     <h2>Hallintapaneeli</h2>
   </Header>
+
+  <Section>
+    <table>
+      <thead>
+        <tr>
+          <th>
+            Kaavaehdotuksen nimi
+          </th>
+          <th>
+            Kaavaprosessin tila
+          </th>
+          <th>
+            Muuta tilaa
+          </th>
+          <th>
+            Tarkastelee Kommentteja
+          </th>
+          <th>
+            Poista ehdotusta
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($suggestions as $s) : ?>
+          <tr>
+            <td>
+              <?= htmlspecialchars($s["name"])  ?>
+            </td>
+            <td>
+              <?=
+              htmlspecialchars(fetch_status($conn, $s["status_id"]))
+              ?>
+            </td>
+            <td>
+              <select class="change_status" name="change_status" id="change_status">
+                <option value=""></option>
+                <?php foreach ($status  as $stat) : ?>
+                  <option value="<?= htmlspecialchars($s["id"]) . '|' . htmlspecialchars($stat["id"]) ?>">
+                    <?= htmlspecialchars($stat["name"]) ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+
+    <!-- a form for adding a new plan  -->
+    <form method="post" action="#" id='newPlan' popover>
+      <h3>Lisää uusi kaavaehdotusta</h3>
+      <!-- hides the form  -->
+      <button popovertarget="newPlan" popovertargetaction="hide">
+        <i class="fas fa-x"></i>
+      </button>
+      <div>
+        <label for="name">Nimi: </label>
+        <input type="text" name="name" id="name">
+      </div>
+      <div>
+        <label for="address">Sijainti: </label>
+        <input type="text" name="address" id="address">
+      </div>
+      <div>
+        <label for="shortDesc">Lyhyt kuvaus: </label>
+        <input type="text" name="shortDesc" id="shortDesc">
+      </div>
+      <div>
+        <label for="status">kuvaus: </label>
+        <input type="text" name="status" id="status">
+      </div>
+      <div>
+        <label for="longDesc">Ehdotuksen tila nyt: </label>
+        <select type="text" name="longDesc" id="longDesc">
+          <option value=""></option>
+          <?php foreach ($status  as $s) : ?>
+            <option value="<?= htmlspecialchars($s["id"]) ?>">
+              <?= htmlspecialchars($s["name"]) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div>
+        <label for="thumbnail">Thumbnail-kuva(url): </label>
+        <input type="text" name="thumbnail" id="thumbnail">
+      </div>
+      <div>
+        <label for="fullP">Täysikokoinen kuva(url): </label>
+        <input type="text" name="fullP" id="fullP">
+      </div>
+
+      <input type="submit" name="save" value="Tallenna">
+    </form>
+
+    <!-- opens the form for adding a new plan  -->
+    <button class="openPopup" popovertarget="newPlan">
+      Lisää uusi kaava ehdotusta
+    </button>
+
+  </Section>
+
+  <Footer>
+    <p>
+      <strong>Tekijä:</strong>
+      Natnael Beyene
+    </p>
+    <a href="https://github.com/natnael299">
+      Github link
+    </a>
+  </Footer>
+
+  <script>
+    const statusBar = document.querySelectorAll(".change_status");
+    // track status changes and makes a fetch request to status.php which then updates the status
+    statusBar.forEach((bar) => {
+      bar.addEventListener("change", () => {
+        const [planId, statusId] = bar.value.split("|");
+        if (planId != "" && statusId != "") {
+          console.log("make a request");
+          fetch(`status.php?id=${planId}&statusId=${statusId}`).then(() => window.location.reload())
+        }
+      });
+    })
+  </script>
 </body>
 
 </html>
