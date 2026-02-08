@@ -27,7 +27,7 @@ if (isset($_POST["reg"])) {
   exit();
 }
 
-//login is the user wants to comment
+//login if the user wants to drop a comment
 if (isset($_POST["login"])) {
   header("Location: ./auth/login.php?id=" . $id);
   exit();
@@ -60,17 +60,102 @@ if (isset($_POST["send"])) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="./style/general.css">
   <link rel="stylesheet" href="./style/plans_detail.css">
+  <style>
+    img {
+      max-width: 300px;
+      height: 200px;
+      border: 2px solid #2b2d42;
+    }
+
+    .openImg {
+      width: 200px;
+      display: flex;
+      text-align: center;
+      padding: 5px;
+    }
+
+    .closeImg {
+      position: absolute;
+      right: 0.34rem;
+      top: 0.34rem;
+    }
+
+    Section .detailsContainer {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: center;
+      margin-top: 40px;
+      padding: 0 20px;
+    }
+
+    .detailsContainer .details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    #fullImg:popover-open {
+      display: flex;
+      margin: auto;
+      width: 400px;
+      height: 400px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    @media (max-width: 450px) {
+      Section .detailsContainer {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-top: 40px;
+        padding: 0 0 100px 0;
+        overflow-y: scroll;
+      }
+
+      .detailsContainer p {
+        display: flex;
+        width: 100%;
+        justify-content: start;
+        align-items: center;
+        margin-left: 30px;
+        white-space: normal;
+      }
+
+      .des {
+        max-width: 330px;
+        text-wrap: normal;
+        font-size: 0.91rem;
+      }
+
+      .desktop {
+        display: none;
+      }
+
+      #fullImg:popover-open {
+        width: 300px;
+        height: 300px;
+      }
+
+    }
+  </style>
 </head>
 
 <body>
   <Header>
     <h3>Kaavakanta</h3>
     <nav>
-      <!-- button got toggling the nav bar for mobile -->
+      <!-- button for toggling the mobile nav bar -->
       <button class="mobile" onclick="showOptions()">
         <i class="fas fa-bars"></i>
       </button>
-      <!-- nav bars for mobile -->
+      <!-- nav bars for desktop -->
       <input class="desktop main" type="submit" name="suggestion" value="Etusivu">
       <input class="desktop reg" type="submit" name="reg" value="Rekisteröidy">
       <input class="desktop login" type="submit" name="login" value="Kirjaudu">
@@ -87,7 +172,20 @@ if (isset($_POST["send"])) {
     <Section>
       <h2>Kaavaehdotuksen tiedot</h2>
       <div class="detailsContainer">
-        <img src="<?= htmlspecialchars($plan['picture_url'])  ?>" alt="ehdotuksen kuva">
+        <div class="imgContainer">
+          <!-- small sized image -->
+          <img src="<?= htmlspecialchars($plan['thumbnail_url'])  ?>" alt="ehdotuksen kuva">
+          <!-- opens the full sized img -->
+          <button class="openImg" popovertarget="fullImg">Klikka avataksesi täysikokoinen kuva</button>
+        </div>
+
+        <!-- full sized image -->
+        <div id='fullImg' popover style="background-image: url(<?= htmlspecialchars($plan['picture_url'])  ?>);">
+          <button class="closeImg" popovertarget="fullImg" popovertargetaction="hide">
+            <!-- closes the full sized image -->
+            <i class="fas fa-x"></i>
+          </button>
+        </div>
         <div class="details">
           <p>
             <strong>Kaavan nimi: </strong>

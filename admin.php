@@ -35,7 +35,24 @@ function fetch_status($conn, $id)
 }
 
 //add new plan to database
-if (isset($_POST["name"])) {
+$message = "";
+if (isset($_POST["save"])) {
+  if (!empty($_POST["name"]) && !empty($_POST["address"]) && !empty($_POST["shortDesc"]) && !empty($_POST["status"]) && !empty($_POST["longDesc"]) && !empty($_POST["thumbnail"]) && !empty($_POST["fullP"])) {
+    $name = $_POST["name"];
+    $address = $_POST["address"];
+    $shortDesc = $_POST["shortDesc"];
+    $status = $_POST["status"];
+    $longDesc = $_POST["longDesc"];
+    $thumbnail = $_POST["thumbnail"];
+    $fullP = $_POST["fullP"];
+    $stmt = $conn->prepare("INSERT INTO plans (name, short_description, long_description, location, status_id, thumbnail_url, picture_url ) VALUES(?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssssiss", $name, $shortDesc, $longDesc, $address, $status, $thumbnail, $fullP);
+    if ($stmt->execute()) {
+      $message = "Uusi suunittelma on tallenettu!!";
+    };
+  } else {
+    $message = "täytä lomake kokonaan!!";
+  }
 }
 
 //fetch comments based on id
@@ -107,6 +124,20 @@ function fetch_comments($conn, $id)
       padding: 10px;
       text-align: center;
       vertical-align: middle;
+    }
+
+    .links {
+      display: flex;
+      align-self: center;
+      gap: 5px;
+    }
+
+    .links a {
+      text-decoration: none;
+      border: 1px solid black;
+      padding: 7px 11px;
+      background-color: #2b2d42;
+      color: #fff;
     }
 
     #newPlan:popover-open,
@@ -296,11 +327,11 @@ function fetch_comments($conn, $id)
       </div>
       <div>
         <label for="status">kuvaus: </label>
-        <input type="text" name="status" id="status">
+        <input type="text" name="longDesc" id="longDesc">
       </div>
       <div>
         <label for="longDesc">Ehdotuksen tila nyt: </label>
-        <select type="text" name="longDesc" id="longDesc">
+        <select type="text" name="status" id="status">
           <option value=""></option>
           <?php foreach ($status  as $s) : ?>
             <option value="<?= htmlspecialchars($s["id"]) ?>">
@@ -319,7 +350,19 @@ function fetch_comments($conn, $id)
       </div>
 
       <input type="submit" name="save" value="Tallenna">
+      <?php if (!empty($message)): ?>
+        <p><?= htmlspecialchars($message) ?></p>
+      <?php endif; ?>
     </form>
+
+    <!-- Pagination links -->
+    <div class="links">
+      <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+        <a href="admin.php?page=<?= htmlspecialchars($i)  ?>">
+          <?= htmlspecialchars($i)  ?>
+        </a>
+      <?php endfor; ?>
+    </div>
 
     <!-- opens the form for adding a new plan  -->
     <button class="openPopup" popovertarget="newPlan">

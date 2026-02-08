@@ -43,34 +43,11 @@ Section {
   margin-top: 40px;
 }
 
-
-Section .detailsContainer {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  align-items: center;
-  margin-top: 40px;
-  padding: 0 20px;
-}
-
-.detailsContainer .details {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-}
-
 .des {
   max-width: 550px;
   display: flex;
   text-align: center;
   line-height: 1.4rem;
-}
-
-img {
-  max-width: 400px;
-  height: 200px;
-  border: 2px solid #2b2d42;
 }
 
 strong {
@@ -122,7 +99,9 @@ Footer a {
   color: white;
 }
 
-@media (max-width: 700px) {
+
+
+@media (min-width:451px) and (max-width: 700px) {
 
   Section .detailsContainer {
     display: flex;

@@ -78,7 +78,9 @@ if (isset($_POST["submit"])) {
       <tbody>
         <?php foreach ($suggestions as $s): ?>
           <tr>
-            <td><?= htmlspecialchars($s["picture_url"]) ?></td>
+            <td>
+              <img style="height: 50px;" src=" <?= htmlspecialchars($s["thumbnail_url"]) ?>" alt="Picture couldn't load">
+            </td>
             <td><?= htmlspecialchars($s["name"]) ?></td>
             <td><?= htmlspecialchars($s["location"]) ?></td>
             <td><?php echo fetch_status($conn, $s["status_id"]) ?></td>
