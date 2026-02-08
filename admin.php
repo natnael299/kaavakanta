@@ -41,13 +41,19 @@ if (isset($_POST["name"])) {
 //fetch comments based on id
 function fetch_comments($conn, $id)
 {
+  $comments = [];
   $stmt = $conn->prepare("SELECT * FROM status_history WHERE kaavaehdotus_id=?");
   $stmt->bind_param("i", $id);
   $stmt->execute();
   $result = $stmt->get_result();
   $count = $result->num_rows;
-  $row = $result->fetch_assoc();
-  return [$count, $row];
+  if ($count > 0) {
+    while ($r = $result->fetch_assoc()) {
+      $comments[] = $r;
+    }
+  };
+  $final = [$comments, $count];
+  return $final;
 }
 ?>
 <!DOCTYPE html>
@@ -85,7 +91,7 @@ function fetch_comments($conn, $id)
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 70px auto 20px auto;
+      margin: 30px auto 50px auto;
       overflow-y: auto;
       padding: 20px 10px 10px 10px;
       gap: 15px;
@@ -103,11 +109,29 @@ function fetch_comments($conn, $id)
       vertical-align: middle;
     }
 
-    #newPlan:popover-open {
+    #newPlan:popover-open,
+    .comments:popover-open {
       display: flex;
       flex-direction: column;
       margin: auto;
-      padding: 20px;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    .comments .commentNo {
+      width: 100%;
+      display: flex;
+      margin-left: 15px;
+    }
+
+    .comments .commentInfo {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+    }
+
+    .commentInfo button {
+      padding: 5px 10px;
     }
 
     #newPlan div {
@@ -127,7 +151,8 @@ function fetch_comments($conn, $id)
       height: 30px;
     }
 
-    #newPlan button {
+    #newPlan button,
+    .comments .close {
       position: absolute;
       right: 0.34rem;
       top: 0.34rem;
@@ -216,7 +241,34 @@ function fetch_comments($conn, $id)
                 <?php endforeach; ?>
               </select>
             </td>
-            <td></td>
+            <td>
+              <?= htmlspecialchars(fetch_comments($conn, $s["id"])[1]) ?>
+
+              <!-- opens up the table below -->
+              <button popovertarget="comments . <?= $s["id"] ?>">
+                <i class="fas fa-arrow-right"></i>
+              </button>
+
+              <!-- form that displays the comments per plan-->
+              <form class="comments" id='comments . <?= $s["id"] ?>' action="#" method="post" popover>
+                <h2>Kaavan kommentit</h2>
+                <!-- closes the comments form -->
+                <button popovertarget="comments . <?= $s["id"] ?>" popovertargetaction="hide" class="close">
+                  <i class="fas fa-x"></i>
+                </button>
+
+                <!-- the comments are fetched here -->
+                <?php for ($i = 0; $i < fetch_comments($conn, $s["id"])[1]; $i++): ?>
+                  <p class="commentNo"><strong>Kommenti <?= $i + 1 ?>:</strong> </p>
+                  <div class="commentInfo">
+                    <p><?= htmlspecialchars(fetch_comments($conn, $s["id"])[0][$i]["change_description"]) ?></p>
+
+                    <!-- mark a comment as inappropriate -->
+                    <button type="submit" value="<?= htmlspecialchars(fetch_comments($conn, $s["id"])[0][$i]["id"]) ?>"> asiaton Kommentti</button>
+                  </div>
+                <?php endfor; ?>
+              </form>
+            </td>
             <td></td>
           </tr>
         <?php endforeach; ?>
