@@ -2,6 +2,7 @@
 require_once("./config.php");
 
 $id = (int) $_GET["id"] ?? "";
+
 $plan = [];
 $stmt = $conn->prepare("SELECT * FROM plans WHERE id=?");
 $stmt->bind_param("i", $id);
@@ -19,18 +20,6 @@ function fetch_status($conn, $id)
   $result = $stmt->get_result();
   $row = $result->fetch_assoc();
   return $row['name'];
-}
-
-//register is the user wants to comment
-if (isset($_POST["reg"])) {
-  header("Location: ./auth/reg.php?id=" . $id);
-  exit();
-}
-
-//login if the user wants to drop a comment
-if (isset($_POST["login"])) {
-  header("Location: ./auth/login.php?id=" . $id);
-  exit();
 }
 
 if (isset($_POST["send"])) {
@@ -80,13 +69,22 @@ if (isset($_POST["send"])) {
       top: 0.34rem;
     }
 
+    Section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      margin-top: 20px;
+      padding-bottom: 40px;
+    }
+
     Section .detailsContainer {
       display: flex;
       width: 100%;
       justify-content: space-between;
       gap: 25px;
       align-items: center;
-      margin-top: 40px;
+      margin-top: 20px;
       padding: 0 20px;
     }
 
@@ -104,6 +102,18 @@ if (isset($_POST["send"])) {
       height: 400px;
       background-position: center;
       background-size: cover;
+    }
+
+    .exitLink {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      border: 1px solid black;
+      background-color: #2b2d42;
+      color: #fff;
+      padding: 8px;
+      width: fit-content;
+      margin: 5px auto 0 auto;
     }
 
     @media (max-width: 450px) {
@@ -186,6 +196,7 @@ if (isset($_POST["send"])) {
             <i class="fas fa-x"></i>
           </button>
         </div>
+
         <div class="details">
           <p>
             <strong>Kaavan nimi: </strong>
@@ -214,10 +225,10 @@ if (isset($_POST["send"])) {
 
         </div>
         <div class="comment">
-          <?php if ($id == 3 || $id == 5): ?>
+          <?php if ($plan["status_id"] == 3 || $plan["status_id"] == 5): ?>
             <?php if (isset($_SESSION["user_id"])) : ?>
               <form class="comment" action="#" method="post">
-                <p>Koomentoi tätä kaavaehdotusta</p>
+                <p>Kommentoi tätä kaavaehdotusta</p>
                 <textarea name="message"></textarea>
                 <input type="submit" name="send" value="Lähetä">
                 <?php if (!empty($commentSent)) : ?>
@@ -225,21 +236,28 @@ if (isset($_POST["send"])) {
                 <?php endif; ?>
               </form>
             <?php else: ?>
-              <form class="verify" method="post" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>">
+              <div class="verify">
                 <p>Tätä kaavaa voi kommentoida kirjautuneet käyttäjät</p>
                 <p>Etkö ole vielä rekisteröitynyt?</p>
-                <input type="submit" name="reg" value="Tästä luodaan tunnus">
+                <a href="./auth/reg.php?id=<?= $id ?>">Tästä luodaan tunnus</a>
                 <p>Oletko jo rekisteröitynyt?</p>
-                <input type="submit" name="login" value="Tästä Kirjautumaan">
-              </form>
+                <a href="./auth/login.php?id=<?= $id ?>">Tästä Kirjautumaan</a>
+              </div>
+
             <?php endif; ?>
           <?php else: ?>
             <p>Tätä kaava ei voi tällä hetkella kommentoida</p>
           <?php endif; ?>
+          <a class="exitLink" href="./plans.php">
+            <i class="fas fa-arrow-left"></i>
+            Takaisin kaavaehdotuksiin
+          </a>
         </div>
+
       </div>
     </Section>
   <?php endif; ?>
+
   <Footer>
     <p><strong>Tekijä:</strong> Natnael Beyene</p>
     <a href="https://github.com/natnael299">Github link</a>

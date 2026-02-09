@@ -2,7 +2,7 @@
 require_once("../config.php");
 $error = "";
 
-$detail_page_id = (int) $_GET["id"] ?? "";
+$detail_page_id = isset($_GET["id"]) ? (int) $_GET["id"] : (isset($_POST["detail_page_id"]) ? (int) $_POST["detail_page_id"] : "");
 try {
   if (isset($_POST["submit"])) {
     $username = isset($_POST["username"]) ? $_POST["username"] : "";
@@ -27,7 +27,7 @@ try {
         }
       };
     } else {
-      $error = "Täytätäthän lomake kokonaan";
+      $error = "Täytät lomake kokonaan";
     }
   }
 } catch (mysqli_sql_exception $e) {
@@ -73,6 +73,10 @@ try {
       <a href="reg.php">Register</a>
       <a href="login.php">Login</a>
     </div>
+    <!-- Hidden input to store the page_id used for redirecting -->
+    <?php if (!empty($detail_page_id)): ?>
+      <input type="hidden" name="detail_page_id" value="<?= htmlspecialchars($detail_page_id) ?>">
+    <?php endif; ?>
     <input type="text" name="username" placeholder="username">
     <input type="text" name="email" placeholder="email">
     <input type="text" name="address" placeholder="address">

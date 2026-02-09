@@ -36,13 +36,6 @@ Header input:hover {
   transform: translateZ(20px);
 }
 
-Section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 40px;
-}
-
 .des {
   max-width: 550px;
   display: flex;
@@ -63,8 +56,12 @@ strong {
   border: 1px solid black;
 }
 
-.verify input {
-  padding: 12px 0;
+.verify a {
+  text-decoration: none;
+  border: 1px solid black;
+  text-align: center;
+  padding: 5px 10px;
+  color: #252525;
   width: 200px;
 }
 
@@ -98,8 +95,6 @@ Footer {
 Footer a {
   color: white;
 }
-
-
 
 @media (min-width:451px) and (max-width: 700px) {
 

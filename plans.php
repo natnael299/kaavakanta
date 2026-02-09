@@ -38,6 +38,25 @@ if (isset($_POST["submit"])) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="./style/general.css">
   <link rel="stylesheet" href="./style/plans.css">
+  <style>
+    Section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px auto 20px auto;
+      overflow-y: auto;
+      padding: 20px 10px 10px 10px;
+      gap: 15px;
+    }
+
+    table td,
+    table th {
+      border: 1px solid black;
+      padding: 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+  </style>
 </head>
 
 <body>

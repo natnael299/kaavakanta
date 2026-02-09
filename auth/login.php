@@ -2,7 +2,7 @@
 require_once("../config.php");
 $error = "";
 
-$detail_page_id = (int) $_GET["id"] ?? "";
+$detail_page_id = isset($_GET["id"]) ? (int) $_GET["id"] : (isset($_POST["page_id"]) ? (int) $_POST["page_id"] : "");
 try {
   if (isset($_POST["submit"])) {
     $email = isset($_POST["email"]) ? $_POST["email"] : "";
@@ -76,6 +76,10 @@ try {
       <a href="reg.php">Register</a>
       <a href="login.php">Login</a>
     </div>
+    <!-- Hidden input to store the page_id used for redirecting -->
+    <?php if (!empty($detail_page_id)): ?>
+      <input type="hidden" name="page_id" value="<?= htmlspecialchars($detail_page_id) ?>">
+    <?php endif; ?>
     <input type="text" name="email" placeholder="email">
     <input type="password" name="password" placeholder="password">
     <input type="submit" name="submit" value="Register">
