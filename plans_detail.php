@@ -121,12 +121,16 @@ if (isset($_POST["send"])) {
         display: flex;
         width: 100%;
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
         gap: 15px;
-        margin-top: 40px;
+        margin-top: 10px;
         padding: 0 0 100px 0;
         overflow-y: scroll;
+      }
+
+      .detailsContainer .imgContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
       }
 
       .detailsContainer p {
