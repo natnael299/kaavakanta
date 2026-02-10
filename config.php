@@ -6,7 +6,7 @@ if ($_SERVER["HTTP_HOST"] == "localhost") {
   $dbpassword = "";
   $dbname = "kantakaava";
 } else {
-  $dbserver = "taikukkula.fi";
+  $dbserver = "localhost";
   $dbusername = "25p_1735";
   $dbpassword = "jEk_BcvQ57/IAU)4";
   $dbname = "25p_1735";
