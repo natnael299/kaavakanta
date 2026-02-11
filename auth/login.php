@@ -17,10 +17,17 @@ try {
         while ($r = $result->fetch_assoc()) {
           if (password_verify($password, $r["password"])) {
             $_SESSION["user_id"] = $r["id"];
-            if (!empty($detail_page_id)) {
-              header("Location: ../plans_detail.php?id=" . $detail_page_id);
+            if ($r["role"] == "user") {
+              if (!empty($detail_page_id)) {
+                header("Location: ../plans_detail.php?id=" . $detail_page_id);
+                exit();
+              } else {
+                header("Location: ../plans.php");
+                exit();
+              }
             } else {
-              header("Location: ../plans.php");
+              header("Location: ../admin.php");
+              exit();
             }
           } else {
             $error = "Virheellinen salasana!!";

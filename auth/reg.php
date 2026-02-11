@@ -23,8 +23,10 @@ try {
         $_SESSION["user_id"] = $stmt->insert_id;
         if (!empty($detail_page_id)) {
           header("Location: ../plans_detail.php?id=" . $detail_page_id);
+          exit();
         } else {
           header("Location: ../plans.php");
+          exit();
         }
       };
     } else {

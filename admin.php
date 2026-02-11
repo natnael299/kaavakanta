@@ -2,6 +2,11 @@
 require_once("./config.php"); //stores the conn and starts a session
 require_once("./table_info.php");
 
+if (!isset($_SESSION["user_id"])) {
+  header("Location: ./index.php");
+  exit();
+}
+
 //fetch all the plans
 $suggestions = [];
 $currentP = $_GET["page"] ?? 1;
