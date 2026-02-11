@@ -116,12 +116,20 @@ function fetch_comments($conn, $id)
 
     table {
       border-collapse: collapse;
+      background-color: #fff;
     }
 
-    table th,
     table td {
-      border: 1px solid black;
       padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+      border-bottom: 1px solid #80808081;
+    }
+
+    table th {
+      padding: 15px;
+      background-color: orange;
+      color: #fff;
       text-align: center;
       vertical-align: middle;
     }
