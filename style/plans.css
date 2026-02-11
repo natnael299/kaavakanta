@@ -1,3 +1,16 @@
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #868686a0;
+  border-radius: 15px;
+}
+
 Header {
   display: flex;
   justify-content: space-between;
@@ -6,7 +19,11 @@ Header {
   background-color: #2b2d42;
   color: white;
   perspective: 800px;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
 }
 
 .nav_bar {
@@ -26,13 +43,15 @@ Header {
 }
 
 Header input {
-  padding: 3px 5px;
+  padding: 5px 7px;
   background-color: #A80521;
+  border-radius: 5px;
   border: none;
   color: white;
 }
 
 Header input:hover {
+  box-shadow: 0px 0px 8px green;
   transform: translateZ(20px);
 }
 
@@ -41,23 +60,49 @@ Section {
   flex-direction: column;
   align-items: center;
   margin: 10px auto 20px auto;
-  overflow-y: auto;
-  padding: 20px 10px 10px 10px;
+  padding: 70px 10px 70px 10px;
   gap: 15px;
+  max-width: 1200px;
+  width: 100%;
 }
+
 
 table {
   border-collapse: collapse;
-  margin: none;
-  padding: none;
+  background-color: #fff;
 }
 
-table td,
-table th {
-  border: 1px solid black;
-  padding: 5px;
+table td {
+  padding: 10px;
   text-align: center;
   vertical-align: middle;
+  border-bottom: 1px solid #80808081;
+}
+
+table th {
+  padding: 15px;
+  background-color: orange;
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tila {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  padding: 2px 3px 2px 2px;
+  background-color: #fff;
+  color: #252525;
+}
+
+.submitB {
+  background-color: green;
+  border-radius: 50%;
+  padding: 5px;
+  border: none;
+  color: #fff;
+  font-size: 0.7rem;
 }
 
 .links {
@@ -89,10 +134,10 @@ Footer a {
   color: white;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 450px) {
 
   Section {
-    margin: 70px auto 20px auto;
+    margin: 20px auto 20px auto;
     overflow-x: hidden;
   }
 
@@ -111,10 +156,10 @@ Footer a {
   }
 }
 
-@media (min-width: 501px) and (max-width: 700px) {
+@media (min-width: 451px) and (max-width: 700px) {
 
   Section {
-    margin: 70px auto 20px auto;
+    margin: 10px auto;
     overflow-x: hidden;
   }
 
@@ -122,9 +167,12 @@ Footer a {
     margin: 0 10px;
   }
 
-  table td,
+  table td {
+    padding: 12px;
+  }
+
   table th {
-    padding: 10px;
+    padding: 15px;
   }
 
   .desktop {
