@@ -88,7 +88,7 @@ try {
     <input type="password" name="password2" placeholder="conform password">
     <div class="agreementGrid">
       <input type="checkbox" name="agree" value="yes">
-      <p class="clause">Hyväksyn, että antamani tiedot tallenetaan järjestelmän ja että tiedot ovat kunnan kaavoitusasioista vastavien henkilöiden nähtävissä palvelun käyttötarkoituksen mukaisesti</p>
+      <p class="clause">Hyväksyn, että antamani tiedot tallenetaan järjestelmän ja että tiedot ovat kunnan kaavoitusasioista vastavien henkilöiden nähtävissä palvelun käyttötarkoituksen mukaisesti.</p>
     </div>
     <input type="submit" name="submit" value="Register">
     <?php if (!empty($error)): ?>
