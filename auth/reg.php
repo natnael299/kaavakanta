@@ -11,13 +11,14 @@ try {
     $num = isset($_POST["num"]) ? $_POST["num"] : "";
     $password = isset($_POST["password"]) ? $_POST["password"] : "";
     $password2 = isset($_POST["password2"]) ? $_POST["password2"] : "";
-    if (!empty($username) && !empty($email) && !empty($address) && !empty($num) && !empty($password) && !empty($password2)) {
+    $role = "user";
+    if (isset($_POST["agree"]) && !empty($username) && !empty($email) && !empty($address) && !empty($num) && !empty($password) && !empty($password2)) {
       if ($password !== $password2) {
         throw new Exception("Salasanat eivät täsmää");
       }
       $hashed_p = password_hash($password, PASSWORD_DEFAULT);
-      $stmt = $conn->prepare("INSERT INTO users (username, email, password, phone_number, address) VALUES(?, ?, ?, ?, ?)");
-      $stmt->bind_param("sssss", $username, $email, $hashed_p, $num, $address);
+      $stmt = $conn->prepare("INSERT INTO users (username, email, password, phone_number, address, role) VALUES(?, ?, ?, ?, ?, ?)");
+      $stmt->bind_param("ssssss", $username, $email, $hashed_p, $num, $address, $role);
       if ($stmt->execute()) {
         $_SESSION["user_id"] = $stmt->insert_id;
         if (!empty($detail_page_id)) {
@@ -83,6 +84,10 @@ try {
     <input type="text" name="num" placeholder="phone number">
     <input type="password" name="password" placeholder="password">
     <input type="password" name="password2" placeholder="conform password">
+    <div class="agreementGrid">
+      <input type="checkbox" name="agree" value="yes">
+      <p class="clause">Hyväksyn, että antamani tiedot tallenetaan järjestelmän ja että tiedot ovat kunnan kaavoitusasioista vastavien henkilöiden nähtävissä palvelun käyttötarkoituksen mukaisesti</p>
+    </div>
     <input type="submit" name="submit" value="Register">
     <?php if (!empty($error)): ?>
       <p style="color:red;"><?= htmlspecialchars($error) ?></p>

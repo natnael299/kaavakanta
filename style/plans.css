@@ -51,7 +51,6 @@ Header input {
 }
 
 Header input:hover {
-  box-shadow: 0px 0px 8px green;
   transform: translateZ(20px);
 }
 
