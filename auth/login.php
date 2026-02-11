@@ -80,8 +80,8 @@ try {
   <!-- login form -->
   <form class="body" method="post" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>">
     <div class="links">
-      <a href="reg.php">Register</a>
-      <a href="login.php">Login</a>
+      <a href="reg.php">Registeröidä</a>
+      <a href="login.php">Kirjaudu</a>
     </div>
     <!-- Hidden input to store the page_id used for redirecting -->
     <?php if (!empty($detail_page_id)): ?>
@@ -89,7 +89,7 @@ try {
     <?php endif; ?>
     <input type="text" name="email" placeholder="email">
     <input type="password" name="password" placeholder="password">
-    <input type="submit" name="submit" value="Register">
+    <input type="submit" name="submit" value="Kirjaudu">
     <?php if (!empty($error)): ?>
       <p style="color:red;"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>

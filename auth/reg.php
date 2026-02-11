@@ -73,8 +73,8 @@ try {
   </Header>
   <form class="body" method="post" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>">
     <div class="links">
-      <a href="reg.php">Register</a>
-      <a href="login.php">Login</a>
+      <a href="reg.php">Registeröidä</a>
+      <a href="login.php">Kirjaudu</a>
     </div>
     <!-- Hidden input to store the page_id used for redirecting -->
     <?php if (!empty($detail_page_id)): ?>
@@ -90,7 +90,7 @@ try {
       <input type="checkbox" name="agree" value="yes">
       <p class="clause">Hyväksyn, että antamani tiedot tallenetaan järjestelmän ja että tiedot ovat kunnan kaavoitusasioista vastavien henkilöiden nähtävissä palvelun käyttötarkoituksen mukaisesti.</p>
     </div>
-    <input type="submit" name="submit" value="Register">
+    <input type="submit" name="submit" value="Registeröidä">
     <?php if (!empty($error)): ?>
       <p style="color:red;"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
