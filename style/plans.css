@@ -70,7 +70,7 @@ Section {
 
 table {
   border-collapse: collapse;
-  background-color: #fff;
+  background-color: rgba(128, 128, 128, 0.084);
 }
 
 table td {

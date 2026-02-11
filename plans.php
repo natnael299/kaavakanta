@@ -3,7 +3,7 @@ require_once("./config.php");
 require_once("./table_info.php");
 $suggestions = [];
 $currentP = isset($_GET["page"]) ? (int) $_GET["page"] : 1;
-$currentS = isset($_GET["status_id"]) ? (int) $_GET["status_id"] : 1;
+$currentS = isset($_GET["status_id"]) ? (int) $_GET["status_id"] : 0;
 $rpg  = 5; //max rows per page
 $offset_v = ($currentP - 1) * $row_per_page;
 if ($currentS == 0) {
