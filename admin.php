@@ -77,6 +77,22 @@ function fetch_comments($conn, $id)
   $final = [$comments, $count];
   return $final;
 }
+
+//delte plans
+if (isset($_POST["delete_p"])) {
+  $id = $_POST["delete_p"];
+  $stmt = $conn->prepare("DELETE FROM plans WHERE id=?");
+  $stmt->bind_param("i", $id);
+  $stmt->execute();
+}
+
+//delte inappropriate comment
+if (isset($_POST["delete_c"])) {
+  $id = $_POST["delete_c"];
+  $stmt = $conn->prepare("DELETE FROM status_history WHERE id=?");
+  $stmt->bind_param("i", $id);
+  $stmt->execute();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -96,7 +112,10 @@ function fetch_comments($conn, $id)
       background-color: #2b2d42;
       color: white;
       perspective: 800px;
-      position: relative;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
     }
 
     Header h2 {
@@ -113,10 +132,12 @@ function fetch_comments($conn, $id)
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 30px auto 50px auto;
+      margin: 70px auto 0 auto;
       overflow-y: auto;
-      padding: 20px 10px 10px 10px;
+      padding: 20px 10px;
       gap: 15px;
+      height: calc(100vh - 120px);
+      box-sizing: border-box;
     }
 
     table {
@@ -137,6 +158,25 @@ function fetch_comments($conn, $id)
       color: #fff;
       text-align: center;
       vertical-align: middle;
+    }
+
+    .delete {
+      background-color: red;
+      color: #fff;
+      border: none;
+      padding: 5px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+    }
+
+    .open_c {
+      background-color: green;
+      color: #fff;
+      border: none;
+      padding: 5px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      margin-left: 5px;
     }
 
     .links {
@@ -229,6 +269,7 @@ function fetch_comments($conn, $id)
       position: fixed;
       bottom: 0;
       width: 100%;
+      z-index: 1000;
     }
 
     Footer a {
@@ -289,7 +330,7 @@ function fetch_comments($conn, $id)
               <?= htmlspecialchars(fetch_comments($conn, $s["id"])[1]) ?>
 
               <!-- opens up the table below -->
-              <button popovertarget="comments . <?= $s["id"] ?>">
+              <button class="open_c" popovertarget="comments . <?= $s["id"] ?>">
                 <i class="fas fa-arrow-right"></i>
               </button>
 
@@ -308,12 +349,18 @@ function fetch_comments($conn, $id)
                     <p><?= htmlspecialchars(fetch_comments($conn, $s["id"])[0][$i]["change_description"]) ?></p>
 
                     <!-- mark a comment as inappropriate -->
-                    <button type="submit" value="<?= htmlspecialchars(fetch_comments($conn, $s["id"])[0][$i]["id"]) ?>"> asiaton Kommentti</button>
+                    <button type="submit" name="delete_c" value="<?= htmlspecialchars(fetch_comments($conn, $s["id"])[0][$i]["id"]) ?>"> asiaton Kommentti</button>
                   </div>
                 <?php endfor; ?>
               </form>
             </td>
-            <td></td>
+            <td>
+              <form action="#" method="post">
+                <button class="delete" name="delete_p" value="<?= htmlspecialchars($s["id"]) ?>">
+                  <i class="fas fa-x"></i>
+                </button>
+              </form>
+            </td>
           </tr>
         <?php endforeach; ?>
       </tbody>
