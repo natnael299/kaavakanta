@@ -1,6 +1,7 @@
 <?php
 require_once("./config.php"); //stores the conn and starts a session
 require_once("./table_info.php");
+require_once("./logout.php");
 
 if (!isset($_SESSION["user_id"])) {
   header("Location: ./index.php");

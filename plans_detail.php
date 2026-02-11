@@ -1,6 +1,6 @@
 <?php
 require_once("./config.php");
-
+require_once("./logout.php");
 $id = (int) $_GET["id"] ?? "";
 
 $plan = [];
